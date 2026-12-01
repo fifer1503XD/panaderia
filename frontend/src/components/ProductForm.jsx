@@ -98,11 +98,11 @@ const ProductForm = ({ initialData, categories = [], onClose, onSave }) => {
             <div className="product-preview-badge">
               <img src={previewImg} alt={selectedDepartment} className="preview-img" />
               <div>
-                <strong style={{ fontSize: '1rem', color: '#1E1E1E' }}>
+                <strong style={{ fontSize: '1rem', color: 'var(--text-dark)' }}>
                   {formData.name || 'Nombre del Producto'}
                 </strong>
-                <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
-                  <span style={{ fontSize: '0.8rem', color: '#8E8E8E', fontWeight: '700' }}>
+                <div style={{ display: 'flex', gap: '8px', marginTop: '4px', flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: '700' }}>
                     {formData.code || 'CÓDIGO'}
                   </span>
                   <span style={{ fontSize: '0.8rem', color: 'var(--primary-teal)', fontWeight: '700' }}>

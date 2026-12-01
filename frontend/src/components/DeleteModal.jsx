@@ -14,13 +14,13 @@ const DeleteModal = ({ product, onClose, onConfirm }) => {
 
         <div className="modal-body" style={{ textAlign: 'center', padding: '1.5rem' }}>
           <div style={{ fontSize: '2.5rem', marginBottom: '0.8rem' }}>🗑️</div>
-          <p style={{ fontSize: '1rem', color: '#333', marginBottom: '0.5rem' }}>
+          <p style={{ fontSize: '1rem', color: 'var(--text-main)', marginBottom: '0.5rem' }}>
             ¿Estás seguro de que deseas eliminar este producto del inventario?
           </p>
-          <div style={{ padding: '0.6rem 1rem', background: '#FFF5F5', borderRadius: '8px', border: '1px solid #FED7D7', display: 'inline-block' }}>
-            <strong style={{ color: '#C53030' }}>{product.name}</strong> ({product.code})
+          <div style={{ padding: '0.6rem 1rem', background: 'var(--status-alerta-bg)', color: 'var(--text-main)', borderRadius: '8px', border: '1px solid var(--status-alerta)', display: 'inline-block' }}>
+            <strong style={{ color: 'var(--status-alerta)' }}>{product.name}</strong> ({product.code})
           </div>
-          <p style={{ fontSize: '0.8rem', color: '#777', marginTop: '0.8rem' }}>
+          <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.8rem' }}>
             Esta acción no se puede deshacer.
           </p>
         </div>

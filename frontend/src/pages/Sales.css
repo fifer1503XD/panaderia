@@ -684,6 +684,7 @@
   justify-content: center;
   z-index: 9999;
   padding: 1rem;
+  overflow-y: auto;
   animation: fadeInModal 0.2s ease-out;
 }
 
@@ -697,6 +698,7 @@
   border-radius: 20px;
   width: 100%;
   max-width: 480px;
+  max-height: 90vh;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
   border: 1px solid #EFE4DC;
   display: flex;
@@ -717,6 +719,7 @@
   padding: 1.25rem 1.5rem;
   border-bottom: 1.5px solid #F4EBE4;
   background: #FFFDFB;
+  flex-shrink: 0;
 }
 
 .modal-sales-title {
@@ -762,6 +765,11 @@
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+  min-height: 0;
 }
 
 /* Banner de total a pagar */
@@ -1021,6 +1029,7 @@
   padding: 1.25rem 1.5rem;
   border-top: 1.5px solid #F4EBE4;
   background: #FFFDFB;
+  flex-shrink: 0;
 }
 
 .modal-btn-cancel {
@@ -1087,6 +1096,8 @@
   align-items: center;
   text-align: center;
   max-width: 440px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .success-icon-badge {
@@ -1802,6 +1813,7 @@
   .modal-content-sales {
     width: 95% !important;
     max-width: 95% !important;
+    max-height: 92vh !important;
     padding: 1.25rem !important;
   }
 }
@@ -2032,7 +2044,7 @@
   color: var(--status-alerta);
 }
 
-/* Modales de Cobro (Efectivo / Transferencia) */
+/* Modales de Cobro (Efectivo / Transferencia / Éxito / Impresión) */
 [data-theme="dark"] .modal-content-sales,
 .dark-theme .modal-content-sales {
   background: var(--bg-card);
@@ -2048,7 +2060,52 @@
 
 [data-theme="dark"] .modal-sales-title h3,
 .dark-theme .modal-sales-title h3 {
+  color: var(--header-title);
+}
+
+[data-theme="dark"] .modal-content-sales .modal-close-btn,
+.dark-theme .modal-content-sales .modal-close-btn {
+  background: var(--bg-input);
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .modal-content-sales .modal-close-btn:hover,
+.dark-theme .modal-content-sales .modal-close-btn:hover {
+  background: var(--bg-input-focus);
+  color: var(--status-alerta);
+}
+
+[data-theme="dark"] .cash-summary-banner,
+.dark-theme .cash-summary-banner,
+[data-theme="dark"] .transfer-summary-banner,
+.dark-theme .transfer-summary-banner {
+  background: var(--bg-card-subtle);
+  border-color: var(--border-divider);
+}
+
+[data-theme="dark"] .cash-summary-label,
+.dark-theme .cash-summary-label,
+[data-theme="dark"] .transfer-summary-label,
+.dark-theme .transfer-summary-label {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .cash-summary-amount,
+.dark-theme .cash-summary-amount,
+[data-theme="dark"] .transfer-summary-amount,
+.dark-theme .transfer-summary-amount {
   color: var(--text-dark);
+}
+
+[data-theme="dark"] .cash-input-group label,
+.dark-theme .cash-input-group label,
+[data-theme="dark"] .transfer-selector-label,
+.dark-theme .transfer-selector-label,
+[data-theme="dark"] .transfer-voucher-input-group label,
+.dark-theme .transfer-voucher-input-group label,
+[data-theme="dark"] .suggestions-label,
+.dark-theme .suggestions-label {
+  color: var(--text-main);
 }
 
 [data-theme="dark"] .cash-input-wrapper,
@@ -2077,6 +2134,32 @@
   color: var(--pill-text);
 }
 
+[data-theme="dark"] .cash-change-box.success,
+.dark-theme .cash-change-box.success {
+  background: var(--status-activo-bg);
+  border-color: var(--status-activo);
+}
+
+[data-theme="dark"] .cash-change-box.success .change-title,
+.dark-theme .cash-change-box.success .change-title,
+[data-theme="dark"] .cash-change-box.success .change-amount,
+.dark-theme .cash-change-box.success .change-amount {
+  color: var(--status-activo);
+}
+
+[data-theme="dark"] .cash-change-box.danger,
+.dark-theme .cash-change-box.danger {
+  background: var(--status-alerta-bg);
+  border-color: var(--status-alerta);
+}
+
+[data-theme="dark"] .cash-change-box.danger .change-title.alert,
+.dark-theme .cash-change-box.danger .change-title.alert,
+[data-theme="dark"] .cash-change-box.danger .change-amount.alert,
+.dark-theme .cash-change-box.danger .change-amount.alert {
+  color: var(--status-alerta);
+}
+
 [data-theme="dark"] .transfer-card-option,
 .dark-theme .transfer-card-option {
   background: var(--bg-input);
@@ -2084,31 +2167,200 @@
   color: var(--text-main);
 }
 
+[data-theme="dark"] .transfer-card-desc,
+.dark-theme .transfer-card-desc {
+  color: var(--text-muted);
+}
+
 [data-theme="dark"] .transfer-card-option:hover,
 .dark-theme .transfer-card-option:hover,
 [data-theme="dark"] .transfer-card-option.selected,
 .dark-theme .transfer-card-option.selected {
-  background: var(--bg-card);
+  background: var(--bg-card-subtle);
   border-color: var(--primary-teal);
   color: var(--text-dark);
 }
 
+[data-theme="dark"] .transfer-card-option.nequi:hover,
+.dark-theme .transfer-card-option.nequi:hover,
+[data-theme="dark"] .transfer-card-option.nequi.selected,
+.dark-theme .transfer-card-option.nequi.selected {
+  background: rgba(147, 51, 234, 0.16);
+  border-color: #A855F7;
+}
+
+[data-theme="dark"] .transfer-card-option.nequi.selected .transfer-card-badge,
+.dark-theme .transfer-card-option.nequi.selected .transfer-card-badge {
+  color: #E9D5FF;
+}
+
+[data-theme="dark"] .transfer-card-option.daviplata:hover,
+.dark-theme .transfer-card-option.daviplata:hover,
+[data-theme="dark"] .transfer-card-option.daviplata.selected,
+.dark-theme .transfer-card-option.daviplata.selected {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: #F87171;
+}
+
+[data-theme="dark"] .transfer-card-option.daviplata.selected .transfer-card-badge,
+.dark-theme .transfer-card-option.daviplata.selected .transfer-card-badge {
+  color: #FECACA;
+}
+
 [data-theme="dark"] .transfer-input,
-.dark-theme .transfer-input {
+.dark-theme .transfer-input,
+[data-theme="dark"] .transfer-voucher-field,
+.dark-theme .transfer-voucher-field {
   background: var(--bg-input);
   border-color: var(--border-divider);
   color: var(--text-dark);
 }
 
 [data-theme="dark"] .transfer-input:focus,
-.dark-theme .transfer-input:focus {
+.dark-theme .transfer-input:focus,
+[data-theme="dark"] .transfer-voucher-field:focus,
+.dark-theme .transfer-voucher-field:focus {
   background: var(--bg-input-focus);
   border-color: var(--primary-teal);
 }
 
+[data-theme="dark"] .modal-sales-footer,
+.dark-theme .modal-sales-footer {
+  background: var(--bg-card-header);
+  border-top-color: var(--border-divider);
+}
+
+[data-theme="dark"] .modal-sales-footer .modal-btn-cancel,
+.dark-theme .modal-sales-footer .modal-btn-cancel {
+  background: var(--bg-input);
+  border-color: var(--border-divider);
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .modal-sales-footer .modal-btn-cancel:hover,
+.dark-theme .modal-sales-footer .modal-btn-cancel:hover {
+  background: var(--bg-input-focus);
+  color: var(--text-dark);
+}
+
+[data-theme="dark"] .success-modal h3,
+.dark-theme .success-modal h3 {
+  color: var(--status-activo);
+}
+
+[data-theme="dark"] .success-subtitle,
+.dark-theme .success-subtitle {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .print-prompt-question-card,
+.dark-theme .print-prompt-question-card {
+  background: var(--status-activo-bg);
+  border-color: var(--status-activo);
+}
+
+[data-theme="dark"] .print-prompt-text,
+.dark-theme .print-prompt-text {
+  color: var(--text-dark);
+}
+
+[data-theme="dark"] .success-details-card,
+.dark-theme .success-details-card {
+  background: var(--bg-card-subtle);
+  border-color: var(--border-divider);
+}
+
+[data-theme="dark"] .success-row,
+.dark-theme .success-row {
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .success-row.change-highlight,
+.dark-theme .success-row.change-highlight {
+  color: var(--status-activo);
+  border-top-color: var(--border-divider);
+}
+
+[data-theme="dark"] .btn-print-no,
+.dark-theme .btn-print-no {
+  background: var(--bg-input);
+  color: var(--text-main);
+  border-color: var(--border-divider);
+}
+
+[data-theme="dark"] .btn-print-no:hover,
+.dark-theme .btn-print-no:hover {
+  background: var(--bg-input-focus);
+  color: var(--text-dark);
+  border-color: var(--primary-teal);
+}
+
 [data-theme="dark"] .print-modal-container,
-.dark-theme .print-modal-container {
+.dark-theme .print-modal-container,
+[data-theme="dark"] .print-modal-dialog,
+.dark-theme .print-modal-dialog {
   background: var(--bg-card);
   color: var(--text-main);
+}
+
+[data-theme="dark"] .print-client-form-card,
+.dark-theme .print-client-form-card {
+  background: var(--bg-card-subtle);
+  border-color: var(--border-divider);
+}
+
+[data-theme="dark"] .print-form-title h4,
+.dark-theme .print-form-title h4 {
+  color: var(--text-dark);
+}
+
+[data-theme="dark"] .print-input-group label,
+.dark-theme .print-input-group label {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .print-input-field,
+.dark-theme .print-input-field {
+  background: var(--bg-input);
+  border-color: var(--border-divider);
+  color: var(--text-dark);
+}
+
+[data-theme="dark"] .print-input-field:focus,
+.dark-theme .print-input-field:focus {
+  background: var(--bg-input-focus);
+  border-color: var(--primary-teal);
+}
+
+[data-theme="dark"] .quick-tags-label,
+.dark-theme .quick-tags-label,
+[data-theme="dark"] .print-preview-label,
+.dark-theme .print-preview-label {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .quick-tag-btn,
+.dark-theme .quick-tag-btn {
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  border-color: var(--primary-teal);
+}
+
+[data-theme="dark"] .quick-tag-btn:hover,
+.dark-theme .quick-tag-btn:hover {
+  background: var(--primary-teal);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .print-serial-badge,
+.dark-theme .print-serial-badge {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .print-serial-badge strong,
+.dark-theme .print-serial-badge strong {
+  color: var(--cat-pasabocas);
 }
 
