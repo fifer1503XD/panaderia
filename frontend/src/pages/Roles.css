@@ -23,8 +23,9 @@
   position: fixed;
   top: 1.5rem;
   right: 1.5rem;
-  background: var(--text-dark, #1E1E1E);
+  background: #1E1E1E;
   color: #FFFFFF;
+  border: 1px solid var(--border-divider);
   padding: 0.85rem 1.35rem;
   border-radius: 12px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
@@ -539,6 +540,7 @@ input:checked + .perm-slider:before {
   justify-content: center;
   z-index: 99999;
   padding: 1rem;
+  overflow-y: auto;
   box-sizing: border-box;
   animation: modalFadeIn 0.2s ease;
 }
@@ -550,10 +552,14 @@ input:checked + .perm-slider:before {
 
 .roles-modal-card {
   background: var(--bg-card);
+  color: var(--text-main);
   border: 1px solid var(--border-divider);
   border-radius: 20px;
   width: 100%;
   max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 2rem;
   box-shadow: var(--shadow-lg);
   box-sizing: border-box;
@@ -579,6 +585,11 @@ input:checked + .perm-slider:before {
   font-size: 1.2rem;
   color: var(--text-muted);
   cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.btn-modal-close:hover {
+  color: var(--status-alerta);
 }
 
 .roles-modal-form {

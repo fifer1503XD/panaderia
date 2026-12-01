@@ -92,18 +92,18 @@ const InventoryForm = ({ product, categories = [], onClose, onSave }) => {
             <div className="product-preview-badge">
               <img src={previewImg} alt={selectedDepartment} className="preview-img" />
               <div>
-                <strong style={{ fontSize: '1rem', color: '#1E1E1E', display: 'block' }}>
+                <strong style={{ fontSize: '1rem', color: 'var(--text-dark)', display: 'block' }}>
                   {formData.name || product.name}
                 </strong>
-                <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
-                  <span style={{ fontSize: '0.8rem', color: '#8E8E8E', fontWeight: '700' }}>
+                <div style={{ display: 'flex', gap: '8px', marginTop: '4px', flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: '700' }}>
                     {formData.code || product.code}
                   </span>
                   <span style={{ fontSize: '0.8rem', color: 'var(--primary-teal)', fontWeight: '700' }}>
                     • {selectedDepartment}
                   </span>
                   {formData.price1 !== '' && (
-                    <span style={{ fontSize: '0.8rem', color: '#1E1E1E', fontWeight: '700' }}>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--text-dark)', fontWeight: '700' }}>
                       • ${Number(formData.price1).toLocaleString('es-CO')}
                     </span>
                   )}
@@ -184,8 +184,8 @@ const InventoryForm = ({ product, categories = [], onClose, onSave }) => {
               </div>
 
               {/* Stock Actual display */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1rem', background: '#F8F9FA', borderRadius: '10px', border: '1px solid var(--border-divider)' }}>
-                <span style={{ color: '#555', fontWeight: '700', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Stock Actual:</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1rem', background: 'var(--bg-card-subtle)', borderRadius: '10px', border: '1px solid var(--border-divider)' }}>
+                <span style={{ color: 'var(--text-muted)', fontWeight: '700', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Stock Actual:</span>
                 <strong style={{ fontSize: '1.05rem', color: 'var(--primary-teal)' }}>{currentStock} unidades</strong>
               </div>
 
@@ -229,7 +229,7 @@ const InventoryForm = ({ product, categories = [], onClose, onSave }) => {
 
               {/* Result Preview */}
               {hasStockChange && (
-                <div style={{ fontSize: '0.85rem', color: '#666', background: '#E6F7F5', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #BCEBE6' }}>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-main)', background: 'var(--status-activo-bg)', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid var(--primary-teal)' }}>
                   El nuevo stock resultante será:{' '}
                   <strong style={{ color: 'var(--status-activo)', fontSize: '0.95rem' }}>
                     {finalStock} unidades

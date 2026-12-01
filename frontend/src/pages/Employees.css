@@ -591,6 +591,7 @@
   justify-content: center;
   z-index: 1000;
   padding: 1.5rem;
+  overflow-y: auto;
   animation: fadeIn 0.2s ease-out;
 }
 
@@ -601,6 +602,7 @@
   max-width: 680px;
   max-height: 90vh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
   padding: 2rem 2.2rem;
   position: relative;
@@ -895,10 +897,12 @@
     justify-content: center;
   }
 
-  .employee-modal-box {
+  .employee-modal-box,
+  .employee-modal-card {
     width: 95% !important;
     max-width: 95% !important;
     max-height: 92vh !important;
+    padding: 1.25rem;
   }
 
   .employee-modal-header,
@@ -908,11 +912,13 @@
     padding-right: 1.15rem;
   }
 
-  .employee-modal-footer {
+  .employee-modal-footer,
+  .modal-footer-actions {
     flex-direction: column-reverse;
   }
 
-  .employee-modal-footer button {
+  .employee-modal-footer button,
+  .modal-footer-actions button {
     width: 100%;
   }
 
@@ -1141,11 +1147,30 @@
   border-top-color: var(--border-divider);
 }
 
+[data-theme="dark"] .pill-header,
+.dark-theme .pill-header {
+  background-color: var(--pill-bg);
+  color: var(--pill-text);
+  text-shadow: none;
+}
+
+[data-theme="dark"] .employee-modal-card .modal-close-btn:hover,
+.dark-theme .employee-modal-card .modal-close-btn:hover {
+  color: var(--text-dark);
+}
+
 [data-theme="dark"] .modal-btn-cancel,
 .dark-theme .modal-btn-cancel {
   background: var(--bg-input);
   color: var(--text-main);
   border-color: var(--border-divider);
+}
+
+[data-theme="dark"] .modal-btn-cancel:hover,
+.dark-theme .modal-btn-cancel:hover {
+  background: var(--bg-input-focus);
+  border-color: var(--primary-teal);
+  color: var(--text-dark);
 }
 
 [data-theme="dark"] .delete-confirm-title,
